@@ -4,13 +4,21 @@ import launch
 
 
 def generate_launch_description():
+    start_driver = launch.substitutions.LaunchConfiguration("start_driver")
+
     return launch.LaunchDescription(
         [
+            launch.actions.DeclareLaunchArgument(
+                "start_driver",
+                default_value="false",
+                description="Whether to also start kinect_ros2_node driver",
+            ),
             launch_ros.actions.Node(
                 package="kinect_ros2",
                 executable="kinect_ros2_node",
                 name="kinect_ros2",
-                namespace="kinect"
+                namespace="kinect",
+                condition=launch.conditions.IfCondition(start_driver),
             ),
             launch_ros.actions.Node(
                 package="image_tools",
